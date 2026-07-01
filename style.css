@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@400;700&display=swap');
+/* =============================GALERIA DE HEROIS====================== */
+body {
+    margin: 0;
+    background-color: var(--fundo);
+    color: var(--texto-claro);
+}
+
+:root {
+    --fundo: #121214; /* Preto Gotham / Cinza quase negro */
+    --fundo-card: #1e1f22; /* Cinza escuro para os cards */
+    --bat-amarelo: #ffcc00; /* Amarelo clássico do Batman para destaques */
+    --brilho-amarelo: #ffe066; /* Amarelo mais claro para efeitos de hover */
+    --cinza-medio: #2b2d31; /* Para bordas e elementos secundários */
+    --branco: #ffffff;
+    --texto-claro: #f2f3f5; /* Substitui o antigo escuro-total em textos sobre fundo escuro */
+    --escuro-total: #0a0a0b; /* Preto absoluto */
+    --sombra-morcego: rgba(0, 0, 0, 0.6);
+    --transition-speed: 0.4s;
+}
+
+.menu {
+    position: sticky;
+    top: 0;
+    background: var(--escuro-total);
+    box-shadow: 0 4px 12px var(--sombra-morcego);
+    padding: 15px;
+    text-align: center;
+    z-index: 1000;
+    border-bottom: 2px solid var(--bat-amarelo);
+}
+.link-menu {
+    font-family: 'Bangers', cursive;
+    color: var(--texto-claro);
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+.link-menu:hover {
+    color: var(--bat-amarelo);
+}
+
+.vitrine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 60px; 
+    padding: 60px;
+    max-width: 1200px;
+    margin: 0 auto; 
+}
+
+.card-heroi {
+    font-family: 'Roboto', sans-serif;
+    background: var(--fundo-card);
+    border: 3px solid var(--cinza-medio);
+    box-shadow: 0 4px 15px var(--sombra-morcego); 
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 360px; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.foto-heroi {
+    width: 100%;
+    height: 160px;
+    object-fit: cover; 
+    border-radius: 6px;
+    border: 2px solid var(--cinza-medio);
+    transition: border-color 0.3s ease;
+}
+
+.titulo-heroi {
+    font-family: 'Bangers', cursive;
+    color: var(--bat-amarelo);
+    font-size: 2.3rem;
+    margin: 10px 0 0 0; 
+    letter-spacing: 2px;
+}
+
+.desc-heroi {
+    color: #94a3b8; /* Cinza claro legível sobre o fundo escuro */
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 5px 0 15px 0;
+}
+
+.card-heroi:hover {
+    transform: translateY(-8px); 
+    border-color: var(--bat-amarelo);
+    box-shadow: 0 12px 25px rgba(255, 204, 0, 0.2);
+    cursor: pointer;
+}
+
+.card-heroi:hover .foto-heroi {
+    border-color: var(--bat-amarelo);
+}
+
+.btn-poder {
+    background: var(--bat-amarelo);
+    color: var(--escuro-total); /* Texto preto no botão amarelo dá ótimo contraste */
+    border: none;
+    padding: 8px 12px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.2s;
+}
+
+.btn-poder:hover {
+    background: var(--brilho-amarelo);
+}
+
+.btn-poder:active {
+    transform: scale(0.95); 
+}
+/* ========================================= HOME ================================================= */
+
+.link-menu:hover, .link-menu.ativo {
+    color: var(--bat-amarelo);
+}
+
+.hero-batman {
+    display: flex;              
+    flex-direction: row;
+    justify-content: space-between; 
+    align-items: center;          
+    position: relative;          
+    min-height: 85vh;
+    padding: 60px 40px;
+    text-align: center;
+    box-sizing: border-box;
+    background: var(--fundo); 
+    filter: drop-shadow(0px 10px 12px var(--sombra-morcego));
+}
+.esquerdo {
+    width: 35%;
+    text-align: center;
+    height: 400px;
+    padding: 20px;
+}
+
+.hero-titulo {
+    font-family: 'Bangers', cursive;
+    font-size: 5.5rem;
+    color: var(--bat-amarelo);
+    margin: 0;
+    letter-spacing: 10px;
+    text-shadow: 4px 4px 0px var(--escuro-total);
+}
+
+.hero-subtitulo {
+    color: #94a3b8;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 15px 0 30px 0;
+}
+
+.batman-front {
+    position: absolute;
+    bottom: 0;      
+    left: 50%;          
+    transform: translateX(-50%); 
+    height: 90%;       
+    max-height: 700px;
+    z-index: 1;         
+    filter: drop-shadow(0px 20px 12px var(--sombra-morcego)); 
+}
+.direito {
+    display: flex;
+    flex-direction: column;
+    width: 35%;
+    text-align: center;
+    height: 400px;
+    padding: 10px;
+    gap: 100px;
+    align-items: center;
+    margin-top: 0;
+}
+
+.bloco-balao {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin-bottom: 30px;
+    background: var(--fundo-card);
+    color: var(--texto-claro);
+    border: 3px solid var(--bat-amarelo);
+    box-shadow: 0 4px 12px rgba(255, 204, 0, 0.15);
+    padding: 18px 28px;
+    border-radius: 60px;
+    font-weight: bold;
+    width: 350px;
+    font-size: 1.15rem;
+    transform: rotate(-4deg);
+    transition: all 0.3s ease;
+}
+.btn-principal {
+    background: var(--bat-amarelo);
+    color: var(--escuro-total);
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px var(--sombra-morcego);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    width: 250px;
+}
+
+.secao-perfil {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 60px;
+    align-items: center;
+    background: var(--fundo-card);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid var(--cinza-medio);
+}
+
+.perfil-moldura {
+    overflow: hidden;
+    border-radius: 16px;
+    border: 4px solid var(--cinza-medio);
+    box-shadow: 0 0 30px var(--sombra-morcego);
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perfil-foto {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.perfil-moldura:hover .perfil-foto {
+    transform: scale(1.08) rotate(3deg); 
+    filter: brightness(1.1) contrast(1.1);
+}
+
+.perfil-moldura:hover {
+    border-color: var(--bat-amarelo);
+    box-shadow: 0 0 35px rgba(255, 204, 0, 0.25);
+}
+
+.perfil-texto h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 2.8rem;
+    color: var(--bat-amarelo);
+    margin-top: 0;
+    letter-spacing: 2px;
+}
+
+.perfil-texto p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #94a3b8;
+}
+
+.btn-principal:hover {
+    transform: translateY(-4px);
+    background-color: var(--brilho-amarelo);
+}
+
+.btn-principal:active {
+    transform: translateY(1px) scale(0.95);
+}
+/* ++++++++++++++++++++++++ CHAT DO PERSONAGEM ++++++++++++++++++++++++++++++++++++ */
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 20px;
+}
+.container-chat {
+    max-width: 550px;
+    margin: 20px auto;
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fundo-card);
+    border-radius: 11px;
+    border: 3px solid var(--cinza-medio); 
+    overflow: hidden;
+}
+.janela-mensagens {
+    flex: 1;
+    padding: 20px;
+    background-size: cover;
+    text-align: center;
+    margin: 0 auto;
+    background-color: var(--fundo);
+}
+.mensagem {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    border: 2px solid var(--cinza-medio);
+}
+
+.mensagem.usuario {
+    background-color: var(--cinza-medio);
+    color: var(--texto-claro);
+    border-color: var(--bat-amarelo);
+    align-self: flex-end;
+}
+
+.formulario-envio {
+    display: flex;
+    padding: 15px;
+    background-color: var(--escuro-total);
+    gap: 10px;
+}
+
+.formulario-envio input {
+    flex: 1;
+    padding: 12px;
+    background-color: var(--fundo-card);
+    color: var(--texto-claro);
+    border: 1px solid var(--cinza-medio);
+    border-radius: 8px;
+    outline: none;
+}
+
+.formulario-envio input:focus {
+    border-color: var(--bat-amarelo);
+}
+
+.formulario-envio button {
+    padding: 0 20px;
+    background-color: var(--bat-amarelo);
+    color: var(--escuro-total);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.formulario-envio button:hover {
+    background-color: var(--brilho-amarelo);
+}
